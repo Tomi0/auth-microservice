@@ -6,9 +6,9 @@ COPY resources/frontend /app
 
 RUN cd /app && npm install && npm run build --prod
 
-FROM php:8.3-fpm
+FROM php:8.6-fpm
 
-COPY --from=composer:2.5.7 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11 /usr/bin/composer /usr/bin/composer
 
 RUN apt-get update && apt-get upgrade -y && apt-get install -y git \
     libonig-dev \
@@ -16,7 +16,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y git \
     zip \
     nginx
 
-RUN docker-php-ext-install -j"$(nproc)" pdo_mysql mbstring zip opcache
+RUN docker-php-ext-install -j"$(nproc)" pdo_mysql mbstring zip
 
 RUN useradd auth-microservice -m -s /bin/bash
 

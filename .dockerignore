@@ -1,4 +1,3 @@
 ./vendor
 .env
-composer.lock
 resources/frontend/node_modules

@@ -8,6 +8,7 @@ use Tests\TestCase;
 
 class GenerateTokenResetPasswordControllerTest extends TestCase
 {
+    private UserRepository $userRepository;
     private User $userToResetPassword;
 
     protected function setUp(): void
