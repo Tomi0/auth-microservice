@@ -94,6 +94,20 @@ class CreateClientTest extends TestCase
         $this->assertTrue($checkPasswordHash->execute($clientSecret, $client->clientSecret()));
     }
 
+    public function testSigningKeyIsSaved(): void
+    {
+        $this->createClient->handle(new CreateClientRequest(
+            'Test Client',
+            'https://example.com/callback'
+        ));
+
+        /** @var Client $client */
+        $client = $this->clientRepository->clients[count($this->clientRepository->clients) - 1];
+        $signingKey = $this->signingKeyRepository->ofId($client->signingKeyId());
+
+        $this->assertEquals($client->signingKeyId(), $signingKey->id());
+    }
+
     public function testFireUserCreated(): void
     {
         $this->assertEventsPublished([SigningKeyCreated::class, ClientCreated::class]);

@@ -30,16 +30,17 @@ class CreateClient
     public function handle(CreateClientRequest $createClientRequest): string
     {
         $clientSecret = $this->randomStringGenerator->execute(32);
-        $siginngKey = new SigningKey($this->signingKeyRepository->nextId());
+        $signingKey = new SigningKey($this->signingKeyRepository->nextId());
 
         $client = new Client(
             $this->clientRepository->nextId(),
             $createClientRequest->name,
             $this->encodePassword->execute($clientSecret),
             $createClientRequest->redirectUrl,
-            $siginngKey->id()
+            $signingKey->id()
         );
 
+        $this->signingKeyRepository->persist($signingKey);
         $this->clientRepository->persist($client);
 
         return $clientSecret;
