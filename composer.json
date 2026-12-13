@@ -6,7 +6,7 @@
     "license": "MIT",
     "version": "1.0",
     "require": {
-        "php": "^8.2",
+        "php": "^8.6",
         "gedmo/doctrine-extensions": "^3.0",
         "guzzlehttp/guzzle": "^7.2",
         "laravel-doctrine/extensions": "^2.0.3",

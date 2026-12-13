@@ -32,6 +32,8 @@ class GetAccessTokenTest extends TestCase
 
     private GetAccessToken $getAccessToken;
 
+    private UserRepository $userRepository;
+    private string $clientSecret;
     private Client $client;
     private AuthorizationCode $authorizationCode;
 
